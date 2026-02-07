@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>حاسبة المساحات للأطفال | (مربع - مستطيل - مثلث - متوازي - دائرة)</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#a1c4fd;
+      --bg2:#c2e9fb;
+      --card:#ffffffef;
+      --ink:#0f172a;
+      --muted:#64748b;
+      --line:#e5e7eb;
+      --ring:#2563eb33;
+      --good:#10b981;
+      --bad:#ef4444;
+      --btn1:#2563eb;
+      --btn2:#60a5fa;
+      --shadow: 0 14px 42px rgba(0,0,0,.16);
+      --r: 22px;
+    }
+    *{ box-sizing:border-box; font-family:"Tajawal",system-ui,Arial,sans-serif; }
+    body{
+      margin:0;
+      min-height:100vh;
+      background:
+        radial-gradient(1200px 600px at 18% 8%, #ffffff85 0%, transparent 60%),
+        radial-gradient(900px 500px at 82% 18%, #ffffff70 0%, transparent 55%),
+        linear-gradient(120deg,var(--bg1),var(--bg2));
+      color:var(--ink);
+      padding:18px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+    .app{
+      width:min(1020px, 100%);
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:16px;
+    }
+    @media (max-width: 880px){ .app{ grid-template-columns: 1fr; } }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--r);
+      box-shadow:var(--shadow);
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-130px -130px auto auto;
+      width:300px;height:300px;
+      background: conic-gradient(from 180deg, #ffffff00, #ffffff85, #ffffff00);
+      border-radius:50%;
+      pointer-events:none;
+      transform: rotate(10deg);
+    }
+
+    header{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      margin-bottom:12px;
+    }
+    h1{
+      margin:0;
+      font-size: clamp(18px, 2.1vw, 28px);
+      line-height:1.2;
+    }
+    .sub{
+      margin:6px 0 0 0;
+      color:var(--muted);
+      font-weight:700;
+      font-size:14px;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border-radius:999px;
+      background:#ffffffd0;
+      border:1px solid var(--line);
+      font-weight:900;
+      font-size:13px;
+      white-space:nowrap;
+    }
+
+    .tabs{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin:10px 0 12px;
+    }
+    .tab{
+      border:1px solid var(--line);
+      background:#fff;
+      padding:10px 12px;
+      border-radius:16px;
+      font-weight:900;
+      cursor:pointer;
+      transition:.2s transform,.2s box-shadow,.2s background;
+      color:#0f172a;
+    }
+    .tab:hover{ transform:translateY(-1px); }
+    .tab.active{
+      background: linear-gradient(135deg, #dbeafe, #eff6ff);
+      border-color:#93c5fd;
+      box-shadow: 0 10px 22px rgba(37,99,235,.18);
+    }
+
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+      margin-top:8px;
+    }
+    @media (max-width: 520px){ .grid2{ grid-template-columns:1fr; } }
+
+    label{
+      display:block;
+      font-weight:900;
+      font-size:14px;
+      margin:0 0 6px 0;
+    }
+    .field{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:10px 12px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      box-shadow: 0 1px 0 rgba(0,0,0,.03);
+    }
+    .field:focus-within{
+      border-color:#2563eb66;
+      box-shadow: 0 0 0 4px var(--ring);
+    }
+    input[type="text"], input[type="number"], select{
+      width:100%;
+      border:none;
+      outline:none;
+      font-size:16px;
+      background:transparent;
+      color:var(--ink);
+      font-weight:800;
+    }
+    input::placeholder{ color:#9ca3af; font-weight:700; }
+    .mini{
+      color:var(--muted);
+      font-size:13px;
+      font-weight:700;
+      margin-top:6px;
+      line-height:1.5;
+    }
+
+    .toggles{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:10px;
+      align-items:center;
+    }
+    .toggle{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      padding:8px 10px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:#fff;
+      user-select:none;
+      font-weight:900;
+      font-size:13px;
+      color:#334155;
+    }
+    .toggle input{ accent-color:#2563eb; }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:12px;
+    }
+    button.action{
+      border:none;
+      cursor:pointer;
+      border-radius:16px;
+      padding:12px 14px;
+      font-weight:900;
+      font-size:15px;
+      transition:.2s transform,.2s filter,.2s box-shadow;
+    }
+    .primary{
+      color:#fff;
+      background: linear-gradient(135deg, var(--btn1), var(--btn2));
+      box-shadow: 0 10px 24px rgba(37,99,235,.25);
+      min-width:170px;
+    }
+    .ghost{
+      background:#fff;
+      border:1px solid var(--line);
+      color:#334155;
+      min-width:120px;
+    }
+    button.action:hover{ transform:translateY(-1px); filter:saturate(1.05); }
+    button.action:active{ transform:translateY(0); filter:saturate(.98); }
+    button.action:focus{ outline:none; box-shadow:0 0 0 4px var(--ring); }
+
+    .resultBox{
+      margin-top:14px;
+      border-radius:18px;
+      padding:14px;
+      background: linear-gradient(180deg,#ffffff,#f8fafc);
+      border:1px solid var(--line);
+      position:relative;
+      overflow:hidden;
+    }
+    .resultTop{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .resultLabel{
+      font-weight:900;
+      color:#334155;
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .resultValue{
+      margin:0;
+      font-weight:900;
+      font-size: clamp(20px, 2.7vw, 34px);
+      display:flex;
+      align-items:baseline;
+      gap:8px;
+    }
+    .unit2{
+      font-size:16px;
+      font-weight:900;
+      color:#0f172a;
+      opacity:.9;
+    }
+    .status{
+      display:none;
+      font-weight:900;
+      padding:8px 10px;
+      border-radius:999px;
+      font-size:13px;
+      border:1px solid #bbf7d0;
+      background:#ecfdf5;
+      color:#047857;
+    }
+    .error{
+      display:none;
+      margin-top:10px;
+      color:var(--bad);
+      font-weight:900;
+    }
+    .steps{
+      margin-top:10px;
+      line-height:1.75;
+      font-size:15px;
+      color:#334155;
+      font-weight:700;
+    }
+    .steps code{
+      background:#111827;
+      color:#fff;
+      padding:2px 8px;
+      border-radius:10px;
+      font-weight:900;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 13px;
+      white-space:nowrap;
+    }
+    .feedback{
+      margin-top:10px;
+      border-radius:16px;
+      padding:10px 12px;
+      border:1px dashed #cbd5e1;
+      background:#ffffffb5;
+      color:#0f172a;
+      font-weight:900;
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      line-height:1.6;
+    }
+    .feedback .icon{
+      width:28px;height:28px;
+      border-radius:10px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#dbeafe;
+      border:1px solid #bfdbfe;
+      flex:none;
+    }
+
+    /* Right panel */
+    .vizHeader{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:10px;
+    }
+    .vizTitle{
+      margin:0;
+      font-size:18px;
+      font-weight:900;
+    }
+    .hint{
+      margin:6px 0 0 0;
+      color:var(--muted);
+      font-size:13px;
+      font-weight:800;
+      line-height:1.5;
+      max-width:520px;
+    }
+    .viz{
+      border:1px dashed #cbd5e1;
+      border-radius:18px;
+      background:#ffffffb0;
+      padding:12px;
+      min-height: 290px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .legend{
+      margin-top:12px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:12px;
+      background:#ffffffc7;
+    }
+    .legend .t{
+      margin:0;
+      font-weight:900;
+      font-size:14px;
+      color:#0f172a;
+    }
+    .legend .p{
+      margin:8px 0 0 0;
+      font-weight:800;
+      color:#475569;
+      font-size:13px;
+      line-height:1.6;
+    }
+
+    footer{
+      margin-top:12px;
+      text-align:center;
+      color:#64748b;
+      font-weight:800;
+      font-size:12px;
+    }
+
+    .pulse{ animation: pulse .35s ease-out both; }
+    @keyframes pulse{
+      from{ transform:translateY(6px); opacity:.0; }
+      to{ transform:translateY(0); opacity:1; }
+    }
+
+    .panel{ display:none; }
+    .panel.active{ display:block; }
+    .sym{
+      font-weight:900;
+      color:#2563eb;
+      min-width:20px;
+      text-align:center;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app">
+
+    <!-- Left: Calculator -->
+    <section class="card">
+      <header>
+        <div>
+          <h1>🧮 حاسبة المساحات للأطفال (تطبيق واحد)</h1>
+          <p class="sub">اختر الشكل من التبويبات، أدخل القيم، وشاهد الشرح + الرسم.</p>
+        </div>
+        <div class="pill">📌 تذكّر: المساحة تُقاس بوحدة <span>مربعة</span> (مثل سم²)</div>
+      </header>
+
+      <!-- Tabs -->
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-shape="square">🟦 المربع</button>
+        <button class="tab" data-shape="rectangle">🟧 المستطيل</button>
+        <button class="tab" data-shape="triangle">🔺 المثلث</button>
+        <button class="tab" data-shape="parallelogram">🟪 متوازي الأضلاع</button>
+        <button class="tab" data-shape="circle">⚪ الدائرة</button>
+      </div>
+
+      <!-- Common settings -->
+      <div class="grid2">
+        <div>
+          <label for="unit">الوحدة</label>
+          <div class="field">
+            <span class="sym">📏</span>
+            <select id="unit">
+              <option value="سم">سم</option>
+              <option value="م">م</option>
+              <option value="ملم">ملم</option>
+            </select>
+          </div>
+          <div class="mini">ستظهر النتيجة بوحدة مربعة: (سم² / م² / ملم²).</div>
+        </div>
+
+        <div>
+          <label>إعدادات</label>
+          <div class="toggles" style="margin-top:0">
+            <label class="toggle" title="الأرقام تظهر بالعربية">
+              <input id="arabicDigits" type="checkbox" checked />
+              أرقام عربية (٠١٢٣)
+            </label>
+            <label class="toggle" title="حساب تلقائي عند الكتابة">
+              <input id="autoCalc" type="checkbox" checked />
+              حساب تلقائي
+            </label>
+          </div>
+          <div class="mini">اكتب بالأرقام العربية أو الإنجليزية، التطبيق يفهم الاثنين.</div>
+        </div>
+      </div>
+
+      <!-- Panels -->
+      <div class="panel active" id="panel-square">
+        <div class="grid2">
+          <div>
+            <label for="sq_side">طول ضلع المربع (s)</label>
+            <div class="field">
+              <span class="sym">s</span>
+              <input id="sq_side" type="text" inputmode="decimal" placeholder="مثال: ٤" />
+            </div>
+            <div class="mini">المربع: كل الأضلاع متساوية.</div>
+          </div>
+          <div>
+            <label>قاعدة المربع</label>
+            <div class="field">
+              <span class="sym">A</span>
+              <input type="text" value="المساحة = s × s" readonly />
+            </div>
+            <div class="mini">أي: نضرب الضلع في نفسه.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-rectangle">
+        <div class="grid2">
+          <div>
+            <label for="re_len">الطول (L)</label>
+            <div class="field">
+              <span class="sym">L</span>
+              <input id="re_len" type="text" inputmode="decimal" placeholder="مثال: ٦" />
+            </div>
+          </div>
+          <div>
+            <label for="re_wid">العرض (W)</label>
+            <div class="field">
+              <span class="sym">W</span>
+              <input id="re_wid" type="text" inputmode="decimal" placeholder="مثال: ٣" />
+            </div>
+          </div>
+        </div>
+        <div class="mini">المستطيل: المساحة = الطول × العرض.</div>
+      </div>
+
+      <div class="panel" id="panel-triangle">
+        <div class="grid2">
+          <div>
+            <label for="tr_base">القاعدة (b)</label>
+            <div class="field">
+              <span class="sym">b</span>
+              <input id="tr_base" type="text" inputmode="decimal" placeholder="مثال: ٨" />
+            </div>
+          </div>
+          <div>
+            <label for="tr_height">الارتفاع (h)</label>
+            <div class="field">
+              <span class="sym">h</span>
+              <input id="tr_height" type="text" inputmode="decimal" placeholder="مثال: ٥" />
+            </div>
+          </div>
+        </div>
+        <div class="mini">المثلث: المساحة = (القاعدة × الارتفاع) ÷ ٢.</div>
+      </div>
+
+      <div class="panel" id="panel-parallelogram">
+        <div class="grid2">
+          <div>
+            <label for="pa_base">القاعدة (b)</label>
+            <div class="field">
+              <span class="sym">b</span>
+              <input id="pa_base" type="text" inputmode="decimal" placeholder="مثال: ٧" />
+            </div>
+          </div>
+          <div>
+            <label for="pa_height">الارتفاع (h)</label>
+            <div class="field">
+              <span class="sym">h</span>
+              <input id="pa_height" type="text" inputmode="decimal" placeholder="مثال: ٤" />
+            </div>
+          </div>
+        </div>
+        <div class="mini">متوازي الأضلاع: المساحة = القاعدة × الارتفاع (وليس الضلع المائل).</div>
+      </div>
+
+      <div class="panel" id="panel-circle">
+        <div class="grid2">
+          <div>
+            <label for="ci_radius">نصف القطر (r)</label>
+            <div class="field">
+              <span class="sym">r</span>
+              <input id="ci_radius" type="text" inputmode="decimal" placeholder="مثال: ٥" />
+            </div>
+            <div class="mini">إذا كان عندك القطر: <b>نصف القطر = القطر ÷ ٢</b>.</div>
+          </div>
+          <div>
+            <label>قاعدة الدائرة</label>
+            <div class="field">
+              <span class="sym">A</span>
+              <input type="text" value="المساحة = π × r × r" readonly />
+            </div>
+            <div class="mini">نستخدم π ≈ ٣٫١٤١٦.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button class="action primary" id="calcBtn">✅ احسب المساحة</button>
+        <button class="action ghost" id="clearBtn">🧹 مسح القيم</button>
+      </div>
+
+      <div id="error" class="error">⚠️ أدخل قيمًا صحيحة أكبر من صفر.</div>
+
+      <!-- Result -->
+      <div class="resultBox" id="resultBox">
+        <div class="resultTop">
+          <div class="resultLabel">🏁 النتيجة</div>
+          <span class="status" id="status">تم الحساب 🎉</span>
+        </div>
+        <p class="resultValue">
+          <span id="areaText">—</span>
+          <span class="unit2" id="unit2">—</span>
+        </p>
+
+        <div class="steps" id="steps">
+          <div>🧾 اختر شكلًا وأدخل القيم لتظهر الخطوات هنا.</div>
+        </div>
+
+        <div class="feedback" id="feedback">
+          <div class="icon">💡</div>
+          <div>
+            <div id="fbTitle">فكرة سريعة</div>
+            <div id="fbBody" style="font-weight:800;color:#475569;margin-top:4px">
+              المساحة تعني: كم مربع وحدة يغطي الشكل بدون فراغات.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>إعداد: أ/ فاطمة هزازي • الملتقى التفاعلي</footer>
+    </section>
+
+    <!-- Right: Visualization -->
+    <section class="card">
+      <div class="vizHeader">
+        <div>
+          <h2 class="vizTitle">🎨 الرسم التوضيحي</h2>
+          <p class="hint" id="vizHint">اختر الشكل من التبويب… وأدخل القيم لرؤية الأبعاد على الرسم.</p>
+        </div>
+        <div class="pill" id="formulaPill">📐 القاعدة: —</div>
+      </div>
+
+      <div class="viz" id="viz"></div>
+
+      <div class="legend">
+        <p class="t">🧠 تغذية راجعة ذكية</p>
+        <p class="p" id="smartTip">
+          إذا زادت الأبعاد، فالمساحة تزيد. (في المربع والدائرة الزيادة تكون أسرع لأن هناك تربيع).
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ---------- Arabic/Latin number handling ----------
+    const a2l = {'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','٫':'.','٬':'','،':'',' ':''};
+    const l2a = {'0':'٠','1':'١','2':'٢','3':'٣','4':'٤','5':'٥','6':'٦','7':'٧','8':'٨','9':'٩','.' :'٫','-':'-'};
+
+    function normalizeArabic(str){
+      if (str == null) return '';
+      return String(str).trim().split('').map(ch => (a2l[ch] ?? ch)).join('')
+        .replace(/,/g,'')
+        .replace(/\s+/g,'');
+    }
+    function parseAnyNumber(str){
+      const s = normalizeArabic(str);
+      const n = parseFloat(s);
+      return Number.isFinite(n) ? n : NaN;
+    }
+    function toArabicDigits(str){
+      return String(str).replace(/[0-9.\-]/g, ch => (l2a[ch] ?? ch));
+    }
+    function nice(n){
+      if (!Number.isFinite(n)) return '';
+      const s = (Math.round(n * 100) / 100).toFixed(2);
+      return s.replace(/\.00$/,'').replace(/(\.\d)0$/,'$1');
+    }
+
+    // ---------- DOM ----------
+    const tabsEl = document.getElementById('tabs');
+    const unitEl = document.getElementById('unit');
+    const arabicDigitsEl = document.getElementById('arabicDigits');
+    const autoCalcEl = document.getElementById('autoCalc');
+    const calcBtn = document.getElementById('calcBtn');
+    const clearBtn = document.getElementById('clearBtn');
+
+    const areaText = document.getElementById('areaText');
+    const unit2 = document.getElementById('unit2');
+    const steps = document.getElementById('steps');
+    const error = document.getElementById('error');
+    const status = document.getElementById('status');
+    const resultBox = document.getElementById('resultBox');
+
+    const viz = document.getElementById('viz');
+    const vizHint = document.getElementById('vizHint');
+    const formulaPill = document.getElementById('formulaPill');
+    const smartTip = document.getElementById('smartTip');
+
+    const fbTitle = document.getElementById('fbTitle');
+    const fbBody = document.getElementById('fbBody');
+
+    const panels = {
+      square: document.getElementById('panel-square'),
+      rectangle: document.getElementById('panel-rectangle'),
+      triangle: document.getElementById('panel-triangle'),
+      parallelogram: document.getElementById('panel-parallelogram'),
+      circle: document.getElementById('panel-circle'),
+    };
+
+    const inputs = {
+      square: { s: document.getElementById('sq_side') },
+      rectangle: { L: document.getElementById('re_len'), W: document.getElementById('re_wid') },
+      triangle: { b: document.getElementById('tr_base'), h: document.getElementById('tr_height') },
+      parallelogram: { b: document.getElementById('pa_base'), h: document.getElementById('pa_height') },
+      circle: { r: document.getElementById('ci_radius') },
+    };
+
+    let current = 'square';
+
+    function out(str){
+      return arabicDigitsEl.checked ? toArabicDigits(str) : String(str);
+    }
+
+    // ---------- Shape metadata ----------
+    const META = {
+      square: {
+        name: 'المربع',
+        formula: 'A = s × s',
+        formulaText: 'المساحة = s × s',
+        hint: 'اكتب طول الضلع. المربع له ٤ أضلاع متساوية.',
+        tip: 'في المربع: إذا تضاعف الضلع، المساحة تصبح ٤ مرات (لأنها تربيع).',
+        compute: (v) => v.s * v.s,
+        steps: (v, u) => {
+          const s = nice(v.s), a = nice(v.s*v.s);
+          return `
+            <div>🧾 الصيغة: <code>A = s × s</code></div>
+            <div>🔢 التعويض: <code>A = ${out(s)} × ${out(s)}</code></div>
+            <div>✅ النتيجة: <code>${out(a)} ${u}²</code></div>
+          `;
+        }
+      },
+      rectangle: {
+        name: 'المستطيل',
+        formula: 'A = L × W',
+        formulaText: 'المساحة = الطول × العرض',
+        hint: 'اكتب الطول والعرض، ثم احسب.',
+        tip: 'في المستطيل: زيادة أحد البعدين تزيد المساحة مباشرة.',
+        compute: (v) => v.L * v.W,
+        steps: (v, u) => {
+          const L = nice(v.L), W = nice(v.W), a = nice(v.L*v.W);
+          return `
+            <div>🧾 الصيغة: <code>A = L × W</code></div>
+            <div>🔢 التعويض: <code>A = ${out(L)} × ${out(W)}</code></div>
+            <div>✅ النتيجة: <code>${out(a)} ${u}²</code></div>
+          `;
+        }
+      },
+      triangle: {
+        name: 'المثلث',
+        formula: 'A = (b × h) ÷ 2',
+        formulaText: 'المساحة = (القاعدة × الارتفاع) ÷ ٢',
+        hint: 'اكتب القاعدة والارتفاع (الارتفاع عمودي على القاعدة).',
+        tip: 'المثلث نصف مساحة مستطيل له نفس القاعدة والارتفاع.',
+        compute: (v) => (v.b * v.h) / 2,
+        steps: (v, u) => {
+          const b = nice(v.b), h = nice(v.h), mul = nice(v.b*v.h), a = nice((v.b*v.h)/2);
+          return `
+            <div>🧾 الصيغة: <code>A = (b × h) ÷ 2</code></div>
+            <div>🔢 التعويض: <code>A = (${out(b)} × ${out(h)}) ÷ ${out('2')}</code></div>
+            <div>✏️ أولًا: <code>b × h = ${out(mul)}</code></div>
+            <div>✅ ثم نقسم على ٢: <code>${out(mul)} ÷ ${out('2')} = ${out(a)} ${u}²</code></div>
+          `;
+        }
+      },
+      parallelogram: {
+        name: 'متوازي الأضلاع',
+        formula: 'A = b × h',
+        formulaText: 'المساحة = القاعدة × الارتفاع',
+        hint: 'اكتب القاعدة والارتفاع (الارتفاع عمودي، وليس الضلع المائل).',
+        tip: 'متوازي الأضلاع مثل المستطيل في القاعدة×الارتفاع.',
+        compute: (v) => v.b * v.h,
+        steps: (v, u) => {
+          const b = nice(v.b), h = nice(v.h), a = nice(v.b*v.h);
+          return `
+            <div>🧾 الصيغة: <code>A = b × h</code></div>
+            <div>🔢 التعويض: <code>A = ${out(b)} × ${out(h)}</code></div>
+            <div>✅ النتيجة: <code>${out(a)} ${u}²</code></div>
+          `;
+        }
+      },
+      circle: {
+        name: 'الدائرة',
+        formula: 'A = π × r × r',
+        formulaText: 'المساحة = π × r × r (π ≈ 3.1416)',
+        hint: 'اكتب نصف القطر r. إذا كان عندك القطر: r = القطر ÷ ٢.',
+        tip: 'في الدائرة: المساحة تعتمد على r²، لذلك تزيد بسرعة.',
+        compute: (v) => Math.PI * v.r * v.r,
+        steps: (v, u) => {
+          const r = nice(v.r);
+          const pi = 3.1416;
+          const a = nice(pi * v.r * v.r);
+          return `
+            <div>🧾 الصيغة: <code>A = π × r × r</code></div>
+            <div>📌 نستخدم: <code>π ≈ ${out('3.1416')}</code></div>
+            <div>🔢 التعويض: <code>A = ${out('3.1416')} × ${out(r)} × ${out(r)}</code></div>
+            <div>✅ النتيجة: <code>${out(a)} ${u}²</code></div>
+          `;
+        }
+      }
+    };
+
+    // ---------- UI helpers ----------
+    function setError(msg){
+      error.textContent = msg;
+      error.style.display = 'block';
+      status.style.display = 'none';
+      areaText.textContent = '—';
+      unit2.textContent = '—';
+    }
+    function clearError(){
+      error.style.display = 'none';
+    }
+    function pulseResult(){
+      resultBox.classList.remove('pulse');
+      void resultBox.offsetWidth;
+      resultBox.classList.add('pulse');
+    }
+
+    function showPanel(shape){
+      Object.keys(panels).forEach(k => {
+        panels[k].classList.toggle('active', k === shape);
+      });
+    }
+
+    function setTabActive(shape){
+      document.querySelectorAll('.tab').forEach(btn=>{
+        btn.classList.toggle('active', btn.dataset.shape === shape);
+      });
+    }
+
+    function setMeta(shape){
+      formulaPill.textContent = '📐 القاعدة: ' + META[shape].formulaText;
+      vizHint.textContent = META[shape].hint;
+      smartTip.textContent = META[shape].tip;
+    }
+
+    // ---------- Read values ----------
+    function getValues(){
+      const unit = unitEl.value;
+      if (current === 'square'){
+        return { unit, s: parseAnyNumber(inputs.square.s.value) };
+      }
+      if (current === 'rectangle'){
+        return { unit, L: parseAnyNumber(inputs.rectangle.L.value), W: parseAnyNumber(inputs.rectangle.W.value) };
+      }
+      if (current === 'triangle'){
+        return { unit, b: parseAnyNumber(inputs.triangle.b.value), h: parseAnyNumber(inputs.triangle.h.value) };
+      }
+      if (current === 'parallelogram'){
+        return { unit, b: parseAnyNumber(inputs.parallelogram.b.value), h: parseAnyNumber(inputs.parallelogram.h.value) };
+      }
+      if (current === 'circle'){
+        return { unit, r: parseAnyNumber(inputs.circle.r.value) };
+      }
+      return { unit };
+    }
+
+    function validate(v){
+      // all required fields must be finite > 0
+      const need = Object.keys(v).filter(k => k !== 'unit');
+      for (const k of need){
+        if (!Number.isFinite(v[k]) || v[k] <= 0) return false;
+      }
+      return true;
+    }
+
+    // ---------- SVG drawing ----------
+    function svgWrap(inner){
+      return `
+        <svg width="100%" height="100%" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رسم توضيحي للشكل">
+          <defs>
+            <linearGradient id="fillG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#93c5fd" stop-opacity="0.95"/>
+              <stop offset="1" stop-color="#e0f2fe" stop-opacity="0.95"/>
+            </linearGradient>
+            <linearGradient id="fillP" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#c4b5fd" stop-opacity="0.95"/>
+              <stop offset="1" stop-color="#f5d0fe" stop-opacity="0.92"/>
+            </linearGradient>
+            <linearGradient id="fillO" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fdba74" stop-opacity="0.95"/>
+              <stop offset="1" stop-color="#ffedd5" stop-opacity="0.95"/>
+            </linearGradient>
+            <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+            </marker>
+          </defs>
+
+          <rect x="8" y="8" width="304" height="224" rx="18" fill="rgba(255,255,255,0.55)" stroke="#e5e7eb"/>
+
+          ${inner}
+        </svg>
+      `;
+    }
+
+    function txt(x,y,t,size=14,weight=900,color="#0f172a"){
+      return `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${color}" text-anchor="middle">${t}</text>`;
+    }
+
+    function dimLine(x1,y1,x2,y2,label){
+      return `
+        <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"
+              stroke="#334155" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+        ${txt((x1+x2)/2, (y1+y2)/2 - 6, label, 13, 900, "#334155")}
+      `;
+    }
+
+    function renderViz(shape, v){
+      const u = unitEl.value;
+      const showArabic = arabicDigitsEl.checked;
+
+      const q = (s)=> showArabic ? toArabicDigits(s) : s;
+
+      let inner = '';
+      if (shape === 'square'){
+        const sLabel = Number.isFinite(v.s) ? `${q(nice(v.s))} ${u}` : '؟';
+        inner = `
+          <rect x="85" y="40" width="150" height="150" rx="18" fill="url(#fillG)" stroke="#2563eb" stroke-width="2"/>
+          ${dimLine(85, 200, 235, 200, `s = ${sLabel}`)}
+          ${dimLine(70, 40, 70, 190, `s = ${sLabel}`)}
+          ${txt(160, 28, "🟦 مربع", 14, 900, "#2563eb")}
+        `;
+      } else if (shape === 'rectangle'){
+        const L = Number.isFinite(v.L) ? `${q(nice(v.L))} ${u}` : '؟';
+        const W = Number.isFinite(v.W) ? `${q(nice(v.W))} ${u}` : '؟';
+        inner = `
+          <rect x="60" y="60" width="200" height="120" rx="18" fill="url(#fillO)" stroke="#f97316" stroke-width="2"/>
+          ${dimLine(60, 195, 260, 195, `L = ${L}`)}
+          ${dimLine(45, 60, 45, 180, `W = ${W}`)}
+          ${txt(160, 28, "🟧 مستطيل", 14, 900, "#f97316")}
+        `;
+      } else if (shape === 'triangle'){
+        const b = Number.isFinite(v.b) ? `${q(nice(v.b))} ${u}` : '؟';
+        const h = Number.isFinite(v.h) ? `${q(nice(v.h))} ${u}` : '؟';
+        inner = `
+          <polygon points="80,190 250,190 180,60" fill="url(#fillG)" stroke="#2563eb" stroke-width="2"/>
+          ${dimLine(80, 205, 250, 205, `b = ${b}`)}
+          <line x1="180" y1="60" x2="180" y2="190" stroke="#334155" stroke-width="2" stroke-dasharray="6 5"/>
+          ${dimLine(270, 60, 270, 190, `h = ${h}`)}
+          ${txt(160, 28, "🔺 مثلث", 14, 900, "#2563eb")}
+        `;
+      } else if (shape === 'parallelogram'){
+        const b = Number.isFinite(v.b) ? `${q(nice(v.b))} ${u}` : '؟';
+        const h = Number.isFinite(v.h) ? `${q(nice(v.h))} ${u}` : '؟';
+        inner = `
+          <polygon points="90,180 250,180 220,70 60,70" fill="url(#fillP)" stroke="#7c3aed" stroke-width="2"/>
+          ${dimLine(90, 200, 250, 200, `b = ${b}`)}
+          <line x1="90" y1="70" x2="90" y2="180" stroke="#334155" stroke-width="2" stroke-dasharray="6 5"/>
+          ${dimLine(40, 70, 40, 180, `h = ${h}`)}
+          ${txt(160, 28, "🟪 متوازي الأضلاع", 14, 900, "#7c3aed")}
+        `;
+      } else if (shape === 'circle'){
+        const r = Number.isFinite(v.r) ? `${q(nice(v.r))} ${u}` : '؟';
+        inner = `
+          <circle cx="160" cy="125" r="75" fill="url(#fillG)" stroke="#2563eb" stroke-width="2"/>
+          <line x1="160" y1="125" x2="235" y2="125" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+          ${txt(205, 115, `r = ${r}`, 13, 900, "#334155")}
+          ${txt(160, 28, "⚪ دائرة", 14, 900, "#2563eb")}
+        `;
+      }
+
+      viz.innerHTML = svgWrap(inner);
+    }
+
+    // ---------- Feedback text ----------
+    function setFeedback(ok, shape, areaVal, unit){
+      if (!ok){
+        fbTitle.textContent = "تغذية راجعة";
+        fbBody.textContent = "أدخل القيم المطلوبة بشكل صحيح (أكبر من صفر)، ثم جرّب مرة أخرى.";
+        return;
+      }
+
+      const a = out(nice(areaVal));
+      const u2 = unit + '²';
+
+      // child-friendly feedback per shape
+      const msg = {
+        square: `أحسنت! مساحة المربع تساوي عدد المربعات التي تغطيه: ${a} ${u2}.`,
+        rectangle: `ممتاز! اضرب الطول في العرض لتحصل على المساحة: ${a} ${u2}.`,
+        triangle: `رائع! احسب (القاعدة×الارتفاع) ثم اقسم على ٢: ${a} ${u2}.`,
+        parallelogram: `أحسنت! المساحة = القاعدة×الارتفاع (العمودي): ${a} ${u2}.`,
+        circle: `ممتاز! المساحة = π×r². النتيجة: ${a} ${u2}.`,
+      }[shape] || `النتيجة: ${a} ${u2}.`;
+
+      fbTitle.textContent = "أحسنت 👏";
+      fbBody.textContent = msg;
+    }
+
+    // ---------- Main calculate ----------
+    function calculate(){
+      const v = getValues();
+      const unit = v.unit;
+      const meta = META[current];
+
+      // update formula pill & tip always
+      setMeta(current);
+
+      if (!validate(v)){
+        setError('⚠️ أدخل قيمًا صحيحة أكبر من صفر.');
+        steps.innerHTML = `<div>🧾 ${meta.formulaText}</div><div>✏️ أكمل القيم المطلوبة ثم احسب.</div>`;
+        setFeedback(false, current);
+        renderViz(current, v);
+        return;
+      }
+
+      clearError();
+      const area = meta.compute(v);
+
+      areaText.textContent = out(nice(area));
+      unit2.textContent = unit + '²';
+
+      steps.innerHTML = meta.steps(v, unit);
+
+      status.style.display = 'inline-flex';
+      status.textContent = 'تم الحساب 🎉';
+      pulseResult();
+
+      setFeedback(true, current, area, unit);
+      renderViz(current, v);
+    }
+
+    function clearAll(){
+      Object.keys(inputs).forEach(shape=>{
+        Object.values(inputs[shape]).forEach(inp => inp.value = '');
+      });
+      areaText.textContent = '—';
+      unit2.textContent = '—';
+      status.style.display = 'none';
+      error.style.display = 'none';
+      steps.innerHTML = `<div>🧾 اختر شكلًا وأدخل القيم لتظهر الخطوات هنا.</div>`;
+      fbTitle.textContent = "فكرة سريعة";
+      fbBody.textContent = "المساحة تعني: كم مربع وحدة يغطي الشكل بدون فراغات.";
+      renderViz(current, getValues());
+    }
+
+    // ---------- Tabs events ----------
+    tabsEl.addEventListener('click', (e)=>{
+      const btn = e.target.closest('.tab');
+      if (!btn) return;
+      current = btn.dataset.shape;
+      setTabActive(current);
+      showPanel(current);
+      setMeta(current);
+      calculate(); // refresh viz/steps
+      // focus first input
+      const first = Object.values(inputs[current])[0];
+      if (first) first.focus();
+    });
+
+    calcBtn.addEventListener('click', calculate);
+    clearBtn.addEventListener('click', clearAll);
+
+    // auto calc listeners
+    function autoMaybe(){
+      if (autoCalcEl.checked) calculate();
+    }
+    unitEl.addEventListener('change', autoMaybe);
+    arabicDigitsEl.addEventListener('change', autoMaybe);
+    autoCalcEl.addEventListener('change', autoMaybe);
+
+    Object.keys(inputs).forEach(shape=>{
+      Object.values(inputs[shape]).forEach(inp=>{
+        inp.addEventListener('input', autoMaybe);
+        inp.addEventListener('keydown', (e)=>{ if (e.key === 'Enter') calculate(); });
+      });
+    });
+
+    // init
+    setMeta(current);
+    renderViz(current, getValues());
+  </script>
+</body>
+</html>
